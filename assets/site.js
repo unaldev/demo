@@ -46,7 +46,7 @@ if (menu) {
   });
 }
 
-for (const accordion of document.querySelectorAll('[data-accordion], [data-service-guide]')) {
+for (const accordion of document.querySelectorAll('[data-accordion]')) {
   const items = [...accordion.querySelectorAll('details')];
   for (const item of items) {
     item.addEventListener('toggle', () => {
