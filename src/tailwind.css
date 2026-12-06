@@ -998,7 +998,9 @@
     @apply bg-ink text-paper;
   }
   .footer-credits {
-    @apply mt-9 flex flex-wrap justify-between gap-2 border-t border-ink/20 pt-4 text-sm;
+    @apply mt-9 flex flex-wrap justify-between gap-2 border-t border-ink/20 pt-4;
+    font-size: 0.9em; /* follows the body text size, slightly smaller */
+    line-height: 1.5;
   }
   /* Developer credit: a thin line under the name that turns into the site's wave on hover,
      while the name takes on the logo's colours (teal ring, leaves, hair, sun). Every colour stays readable on paper. */
