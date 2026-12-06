@@ -1004,6 +1004,9 @@
   }
   /* Developer credit: a thin line under the name that turns into the site's wave on hover,
      while the name takes on the logo's colours (teal ring, leaves, hair, sun). Every colour stays readable on paper. */
+  .footer-credits > :first-child {
+    @apply font-medium;
+  }
   .developer-credit {
     @apply font-heading whitespace-nowrap text-brand;
     --credit-gradient: linear-gradient(
