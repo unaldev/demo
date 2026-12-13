@@ -69,6 +69,15 @@
     color-scheme: light;
     scroll-padding-block-start: var(--site-header-height, 5rem);
   }
+  /* Large screens: everything is sized in rem, so growing the root size scales text, spacing and
+     column widths together. Only applies above 120rem (1920px), so smaller screens are untouched.
+     Grows by 1px per 240px of width: 1.17× at 2560px, 1.5× at 3840px. The slope is kept gentle
+     so browser zoom still enlarges text (WCAG 1.4.4). */
+  @media (width > 120rem) {
+    :root {
+      font-size: calc(100% + (100vw - 120rem) / 240);
+    }
+  }
   body {
     @apply flex min-h-dvh flex-col bg-paper font-body text-ink;
     -webkit-font-smoothing: antialiased;
@@ -473,7 +482,11 @@
     min-block-size: clamp(22rem, 41.25vw, 41rem);
   }
   .counseling-hero .hero-hills {
-    height: clamp(10rem, 21.875vw, 25rem);
+    /* Keep the artwork's own 2500×634 shape so object-cover never trims the hills;
+       below ~631px wide the 10rem floor applies and only the sides are trimmed. */
+    height: auto;
+    aspect-ratio: 2500 / 634;
+    min-height: 10rem;
     margin-block-start: max(-2rem, -2.2vw);
   }
   .press-hero .hero-copy {
@@ -603,6 +616,8 @@
     @apply font-heading;
     text-wrap: balance;
     line-height: 1.15;
+    /* only breaks a word that cannot fit on a line by itself (very narrow screen + large text) */
+    overflow-wrap: break-word;
   }
   .accent-copy p,
   .accent-copy figcaption {
