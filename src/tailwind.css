@@ -312,6 +312,18 @@
   .button-outline:hover {
     @apply border-ink bg-ink text-paper;
   }
+  /* external-link arrow inside a button: same mark as .developer-arrow in the footer credit */
+  .button-external-icon {
+    flex-shrink: 0;
+    margin-inline-start: 0.5em;
+    /* own compositor layer so the 2px move is drawn with sub-pixel precision instead of snapping in whole-pixel steps */
+    will-change: transform;
+    /* ease-out (cubic): starts moving with the button's color change and settles gently */
+    transition: transform 0.3s cubic-bezier(0.33, 1, 0.68, 1);
+  }
+  .button:is(:hover, :focus-visible) .button-external-icon {
+    transform: translate(2px, -2px);
+  }
   /* keyboard focus only: filled buttons have cream text, so draw the ring in ink like the outline buttons */
   .button:focus-visible,
   .skip-link:focus-visible {
