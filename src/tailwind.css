@@ -931,6 +931,82 @@
     @apply mb-8 w-full object-cover;
     aspect-ratio: 16/9;
   }
+  /* Press outlet cards: watercolour card used instead of a photo on Basında and article pages */
+  .press-brand {
+    @apply relative grid place-content-center overflow-hidden text-center;
+    isolation: isolate;
+    padding-inline: 12%;
+    color: var(--brand-ink, var(--color-ink));
+    background-position: center;
+    background-size: cover;
+  }
+  .press-brand-kicker {
+    @apply block font-semibold uppercase;
+    font-size: clamp(0.62rem, 0.8vw, 0.74rem);
+    letter-spacing: 0.24em;
+    opacity: 0.8;
+  }
+  .press-brand-kicker:after {
+    content: '';
+    @apply mx-auto my-3 block h-px w-9 bg-current;
+    opacity: 0.55;
+  }
+  .press-brand-name {
+    @apply block font-heading;
+    font-size: clamp(1.65rem, 2.9vw, 2.6rem);
+    line-height: 1.08;
+  }
+  .press-brand-sprig {
+    @apply pointer-events-none absolute;
+    z-index: -1;
+    right: var(--sprig-right);
+    bottom: var(--sprig-bottom);
+    width: var(--sprig-width);
+    rotate: var(--sprig-rotate);
+  }
+  .press-brand-teal {
+    --wash-overlay: linear-gradient(#def3f3a6, #def3f3a6);
+    --sprig-right: -7%;
+    --sprig-bottom: -24%;
+    --sprig-width: 24%;
+    --sprig-rotate: -28deg;
+    background-image: var(--wash-overlay), url(teal-wash-750.webp);
+  }
+  .press-brand-peach {
+    --wash-overlay: linear-gradient(#fffcf340, #fffcf340);
+    --brand-ink: #00534a;
+    --sprig-right: 2%;
+    --sprig-bottom: -8%;
+    --sprig-width: 20%;
+    --sprig-rotate: -16deg;
+    background-image: var(--wash-overlay), url(peach-wash-750.webp);
+  }
+  .press-brand-gold {
+    --wash-overlay: linear-gradient(#fffcf314, #fffcf314);
+    --sprig-right: -1%;
+    --sprig-bottom: -11%;
+    --sprig-width: 28%;
+    --sprig-rotate: -18deg;
+    background-image: var(--wash-overlay), url(gold-watercolor-750.webp);
+  }
+  .article-image.press-brand .press-brand-kicker {
+    font-size: clamp(0.7rem, 1vw, 0.85rem);
+  }
+  .article-image.press-brand .press-brand-name {
+    font-size: clamp(2rem, 5vw, 3.6rem);
+  }
+  .article-image.press-brand .press-brand-sprig {
+    width: calc(var(--sprig-width) * 0.92);
+  }
+  .article-image.press-brand-teal {
+    background-image: var(--wash-overlay), url(teal-wash-1500.webp);
+  }
+  .article-image.press-brand-peach {
+    background-image: var(--wash-overlay), url(peach-wash-1500.webp);
+  }
+  .article-image.press-brand-gold {
+    background-image: var(--wash-overlay), url(gold-watercolor-1500.webp);
+  }
   .article-copy h2 {
     @apply mt-8 mb-3;
     font-size: clamp(1.35rem, 2.85vw, 2rem);
