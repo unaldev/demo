@@ -904,8 +904,52 @@
   .press-card-link:focus-visible {
     text-decoration-line: underline;
   }
-  .press-supplement {
-    @apply pt-9 text-center;
+  /* Medyada: YouTube videos under the press cards; each shows a local thumbnail and loads the
+     youtube-nocookie player only when clicked (see assets/site.js) */
+  .press-media {
+    padding-block: var(--section-padding) 2.25rem;
+  }
+  .press-media > h2 {
+    @apply text-center;
+    font-size: var(--font-display);
+    padding-bottom: clamp(1rem, 3.5vw, 3.25rem);
+  }
+  .press-media-grid {
+    @apply grid;
+    gap: clamp(1.6rem, 3.5vw, 4rem);
+  }
+  .press-video-frame {
+    @apply relative bg-ink;
+    aspect-ratio: 16/9;
+  }
+  .press-video-frame iframe,
+  .press-video-poster,
+  .press-video-poster img {
+    @apply absolute inset-0 size-full;
+  }
+  .press-video-poster img {
+    @apply object-cover;
+  }
+  /* Play button: brand-green circle that turns ink on hover/focus, with the same colour transition
+     as the site's buttons */
+  .press-video-play {
+    @apply absolute top-1/2 left-1/2 grid aspect-square place-items-center rounded-full bg-brand text-paper transition-colors;
+    width: clamp(3.4rem, 6.4vw, 4.4rem);
+    translate: -50% -50%;
+    box-shadow: 0 2px 16px #00000038;
+  }
+  .press-video-play svg {
+    width: 26%;
+    height: auto;
+    margin-inline-start: 6%;
+    fill: currentColor;
+  }
+  .press-video-poster:is(:hover, :focus-visible) .press-video-play {
+    @apply bg-ink;
+  }
+  .press-video h3 {
+    @apply mt-2;
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
   }
   .press-hills {
     @apply object-cover;
@@ -1196,6 +1240,9 @@
     }
   }
   @media (min-width: 48rem) {
+    .press-media-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
     .introduction-inner {
       grid-template-columns: minmax(0, 0.96fr) minmax(0, 1fr);
     }

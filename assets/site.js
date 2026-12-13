@@ -57,3 +57,21 @@ for (const accordion of document.querySelectorAll('[data-accordion]')) {
     });
   }
 }
+
+// Medyada videos: swap the thumbnail link for the youtube-nocookie player on click. Without JS,
+// or with a modifier key / middle click, the link opens the video on YouTube instead.
+for (const poster of document.querySelectorAll('[data-youtube-id]')) {
+  poster.addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const player = document.createElement('iframe');
+    player.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(poster.dataset.youtubeId)}?autoplay=1&rel=0`;
+    player.title = poster.closest('.press-video')?.querySelector('h3')?.textContent.trim() || 'YouTube videosu';
+    player.allow =
+      'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    player.allowFullscreen = true;
+    poster.replaceWith(player);
+    player.focus();
+  });
+}
