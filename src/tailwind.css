@@ -887,10 +887,6 @@
   .press-image {
     @apply w-full object-cover;
     aspect-ratio: 3/2;
-    transition: transform 0.3s;
-  }
-  .press-card:hover .press-image {
-    transform: scale(1.025);
   }
   .press-outlet {
     @apply mt-4 text-sm;
