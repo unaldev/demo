@@ -830,7 +830,7 @@
     background-position: 50%;
     background-repeat: no-repeat;
     background-size: cover;
-    background-image: linear-gradient(var(--process-tint), var(--process-tint)), url(process-wash-1500.webp);
+    background-image: linear-gradient(var(--process-tint), var(--process-tint)), url(peach-wash-1500.webp);
     inset-block: -9rem 1rem;
   }
   .process-introduction .centered-copy {
@@ -1368,7 +1368,7 @@
       background-image: url(gold-wash-750.webp);
     }
     .process-introduction:before {
-      background-image: linear-gradient(var(--process-tint), var(--process-tint)), url(process-wash-750.webp);
+      background-image: linear-gradient(var(--process-tint), var(--process-tint)), url(peach-wash-750.webp);
     }
     .hero-with-hills:before {
       background-image: linear-gradient(var(--hero-tint), var(--hero-tint)), url(hero-wash-750.webp);

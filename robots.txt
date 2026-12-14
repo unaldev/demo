@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://psikologgozendurmus.com/sitemap.xml
+Sitemap: https://unalozturk.com/sitemap.xml
+# TAŞIMA: Sitemap: https://gozendurmus.com/sitemap.xml
