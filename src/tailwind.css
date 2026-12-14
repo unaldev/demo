@@ -65,6 +65,16 @@
     --font-display: clamp(2rem, 5.38vw, 4.2rem);
     --font-section: clamp(1.72rem, 3.62vw, 2.8rem);
     --font-subsection: clamp(1.34rem, 2.65vw, 1.8rem);
+    /* Page intro shared by Çalışma Alanları and Süreç: both heroes take these values so they keep
+       the same size, spacing and hill height at every screen width. */
+    --intro-min-height: clamp(22rem, 41.25vw, 41rem);
+    --intro-padding-top: clamp(2.25rem, 5.5vw, 6rem);
+    --intro-padding-bottom: clamp(0.5rem, 1.5vw, 1.3rem);
+    --intro-lead-gap: calc(var(--spacing) * 3);
+    --font-intro-lead: clamp(1rem, 1.83vw, 1.45rem);
+    --intro-hills-ratio: 2500 / 634;
+    --intro-hills-min-height: 10rem;
+    --intro-hills-overlap: max(-2rem, -2.2vw);
     scroll-behavior: smooth;
     color-scheme: light;
     scroll-padding-block-start: var(--site-header-height, 5rem);
@@ -458,14 +468,15 @@
   }
   .hero-copy {
     @apply relative z-10;
-    padding-block: clamp(2.25rem, 5.5vw, 6rem) 1.8rem;
+    padding-block: var(--intro-padding-top) 1.8rem;
   }
   .hero-copy p {
-    @apply mx-auto mt-3;
-    font-size: clamp(1rem, 1.83vw, 1.45rem);
+    @apply mx-auto;
+    margin-top: var(--intro-lead-gap);
+    font-size: var(--font-intro-lead);
   }
   .hero-with-hills .hero-copy {
-    padding-block-end: clamp(0.5rem, 1.5vw, 1.3rem);
+    padding-block-end: var(--intro-padding-bottom);
   }
   .hero-hills {
     @apply pointer-events-none block w-full object-cover;
@@ -491,15 +502,15 @@
   }
   .counseling-hero.hero-with-hills {
     --hero-tint: #def3f3ba;
-    min-block-size: clamp(22rem, 41.25vw, 41rem);
+    min-block-size: var(--intro-min-height);
   }
   .counseling-hero .hero-hills {
     /* Keep the artwork's own 2500×634 shape so object-cover never trims the hills;
        below ~631px wide the 10rem floor applies and only the sides are trimmed. */
     height: auto;
-    aspect-ratio: 2500 / 634;
-    min-height: 10rem;
-    margin-block-start: max(-2rem, -2.2vw);
+    aspect-ratio: var(--intro-hills-ratio);
+    min-height: var(--intro-hills-min-height);
+    margin-block-start: var(--intro-hills-overlap);
   }
   .press-hero .hero-copy {
     padding-bottom: clamp(1rem, 3.5vw, 3.25rem);
@@ -821,8 +832,10 @@
   }
   .process-introduction {
     --process-tint: #fcefe6d9;
-    @apply relative isolate;
-    padding-block-start: clamp(3.25rem, 8vw, 8.5rem);
+    /* Same layout as .counseling-hero (see the --intro-* values in :root). */
+    @apply relative isolate grid items-start text-center;
+    grid-template-rows: minmax(max-content, 1fr) auto;
+    min-block-size: var(--intro-min-height);
   }
   .process-introduction:before {
     content: '';
@@ -835,6 +848,13 @@
   }
   .process-introduction .centered-copy {
     @apply relative z-10;
+    max-width: none;
+    padding-block: var(--intro-padding-top) var(--intro-padding-bottom);
+  }
+  .process-introduction .centered-copy h1 + p {
+    max-width: none;
+    margin-top: var(--intro-lead-gap);
+    font-size: var(--font-intro-lead);
   }
   .process-hills,
   .press-hills,
@@ -844,7 +864,10 @@
   .process-hills {
     @apply object-cover;
     object-position: bottom;
-    height: clamp(10rem, 27.6vw, 25rem);
+    height: auto;
+    aspect-ratio: var(--intro-hills-ratio);
+    min-height: var(--intro-hills-min-height);
+    margin-top: var(--intro-hills-overlap);
     -webkit-mask-image: linear-gradient(#000 calc(100% - clamp(0.35rem, 1vw, 0.75rem)), #0000);
     mask-image: linear-gradient(#000 calc(100% - clamp(0.35rem, 1vw, 0.75rem)), #0000);
   }
