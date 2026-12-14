@@ -57,19 +57,27 @@
 - **Çalışma Alanları:** Yazım birliği: "öz-yeterlilik" → "özyeterlik", "öz bakım" → "özbakım".
 - **Süreç:** Yalnızca bu sayfanın alt bilgisindeki kutu, kendine bağlantı vermesin diye Çalışma Alanları'na yönlendiriyor.
   Diğer sayfaların alt bilgisi aynı.
+- **Basın sayfaları:** Haberler.com sayfasının açıklaması ve konu maddeleri kaynaktaki yazıyla uyumlu hâle getirildi
+  (açıklama etiketi ve paylaşım metni dahil). Üç haber sayfasında "Röportajın konuları" başlığı "Öne çıkan konular" oldu.
+  Basında sayfasının açıklama etiketi ve paylaşım metni ile Ana Sayfa'daki Basında kartı artık haberleri de anıyor
+  ("haberler, röportajlar ve söyleşiler"). Milliyet sayfasındaki maddeler olduğu gibi kaldı.
+- **CV bilgileri:** Hakkında'daki "Gözen Durmuş’un Hikâyesi" listesine "Klinik deneyim" ve "Süpervizyon ve mesleki eğitim"
+  maddeleri eklendi. Süreç'teki "Bilimsel bilgiden yararlanmak" adımına bir cümle, Çalışma Alanları SSS'sindeki eğitim
+  geçmişi cevabına stajlar, süpervizyon ve mesleki eğitimler eklendi. Telefon, e-posta ve sağlık bilgisi kullanılmadı.
 
 ---
 
 ## 2. Şimdi yapılacaklar
 
-- [ ] Artık hiçbir yerde kullanılmayan eski paylaşım fotoğraflarını sil:
+- [x] Artık hiçbir yerde kullanılmayan eski paylaşım fotoğraflarını sil:
   ```bash
   git rm assets/gozen-durmus-768.jpg assets/gozen-durmus-home.jpg
   ```
   `gozen-durmus-768.jpg` silinmesi istenmişti. `gozen-durmus-home.jpg` da yeni görsellerle boşa çıktı.
   Not: `gozen-durmus-about-books.jpg` **kalmalı**. Hakkında sayfasındaki JSON-LD (`"image"`) bu dosyayı kullanıyor.
-- [ ] `Claude outputs/` klasörünü sil (`.gitignore`'da; yayına çıkmıyor).
-- [ ] Tüm değişiklikleri commit + push et.
+- [x] `Claude outputs/` klasörünü sil (`.gitignore`'da; yayına çıkmıyor).
+- [ ] Tüm değişiklikleri commit + push et. ("remove bilgilendirme" commit'i gönderildi; ondan sonraki içerik
+  düzenlemeleri henüz commit edilmedi.)
 - [ ] Yayından sonra paylaşım önizlemesini kontrol et ve önbelleği yenile:
   https://developers.facebook.com/tools/debug/ ve https://www.linkedin.com/post-inspector/
   (WhatsApp eski önizlemeyi bir süre önbellekte tutabilir.)
@@ -161,6 +169,10 @@ unalozturk.com başka bir repoya (ör. geliştirici sitesine) bağlanacaksa ayr�
 ---
 
 ## 4. İsteğe bağlı, karar verilmemiş işler
+
+- **Süreç → Konu Başlıkları (tekrar değerlendirilecek):** 4 bağlantı doğru bölümlere gidiyor, ama adları açtıkları
+  Çalışma Alanları başlıklarından farklı ("Aile içi iletişim ve sınırlar" → "Aile ve Çift İlişkileri" gibi).
+  Beden Algısı ile Yaşam Motivasyonu bu listede yok.
 
 - **BreadcrumbList (yapısal veri):** Alt sayfalara eklenirse Google arama sonuçlarında adres yerine
   "Gözen Durmuş › Basında › Milliyet PembeNar" gibi bir yol gösterebilir.
