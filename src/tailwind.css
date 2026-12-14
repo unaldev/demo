@@ -371,7 +371,7 @@
     text-decoration-line: none;
   }
   .site-logo {
-    @apply relative mx-auto flex size-11 items-center justify-center rounded-full;
+    @apply relative mx-auto flex size-12 items-center justify-center rounded-full;
     grid-area: 1/2;
   }
   /* "Gözen" and "Durmuş" beside the logo: always shown below 62rem, revealed on hover/focus from 62rem up */
@@ -1325,7 +1325,7 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     .site-logo {
-      @apply size-12;
+      @apply size-13.5;
     }
   }
   @media (min-width: 128rem) {
