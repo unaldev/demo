@@ -24,7 +24,7 @@
 - **Yeni paylaşım (link önizleme) görselleri**, 1200×630 JPEG; sitenin fontları, suluboya dokuları ve logosuyla hazırlandı:
   - `assets/og-ana-sayfa.jpg` → Ana Sayfa
   - `assets/og-hakkinda.jpg` → Hakkında
-  - `assets/og-genel.jpg` → diğer 8 sayfa (Çalışma Alanları, Süreç, Basında ve 3 haber sayfası, İletişim, Bilgilendirme)
+  - `assets/og-genel.jpg` → diğer 7 sayfa (Çalışma Alanları, Süreç, Basında ve 3 haber sayfası, İletişim)
 - 10 sayfanın `<head>` bölümüne şu etiketler eklendi: `og:image:type`, `og:image:width` (1200), `og:image:height` (630) ve `twitter:card` (`summary_large_image`).
   Her sayfanın `og:image:alt` metni de yeni görsele göre güncellendi.
 
@@ -48,6 +48,15 @@
 - İletişim sayfasında yalnızca sosyal medya bağlantıları var; bu bilinçli bir tercih.
 - "Designed & Developed by" bağlantısı (`href="https://unalozturk.com"`, sonunda `/` yok) geliştirici bağlantısı.
   Taşımada da **değişmeyecek**.
+
+### İçerik düzenlemeleri (14 Aralık 2026, ikinci tur)
+- **Bilgilendirme sayfası kaldırıldı.** Alt bilgideki bağlantısı (10 sayfa), Çalışma Alanları SSS'sindeki
+  "Bilgilendirme sayfasını açın" bağlantısı ve `sitemap.xml` kaydı silindi. "Bu site bilgilendirme amaçlıdır…" uyarısı
+  her sayfanın alt bilgisinde ve SSS cevabında duruyor. `information-page` stili 404 sayfasında kullanıldığı için CSS'te kaldı.
+- **Ana Sayfa:** Çalışma Alanları özetine "yaşam motivasyonu" eklendi.
+- **Çalışma Alanları:** Yazım birliği: "öz-yeterlilik" → "özyeterlik", "öz bakım" → "özbakım".
+- **Süreç:** Yalnızca bu sayfanın alt bilgisindeki kutu, kendine bağlantı vermesin diye Çalışma Alanları'na yönlendiriyor.
+  Diğer sayfaların alt bilgisi aynı.
 
 ---
 
@@ -80,14 +89,14 @@
      | xargs sed -i 's#https://unalozturk.com/#https://gozendurmus.com/#g'
    ```
    macOS'ta `sed -i ''` kullan.
-3. 10 sayfada `noindex` satırını ve üstündeki `<!-- DEMO: ... -->` yorumunu sil. **404.html'deki `noindex` kalsın.**
+3. 9 sayfada `noindex` satırını ve üstündeki `<!-- DEMO: ... -->` yorumunu sil. **404.html'deki `noindex` kalsın.**
 4. Artık gereksiz olan `TAŞIMA:` yorumlarını sil:
    - HTML: `<!-- TAŞIMA: ... -->`
    - sitemap.xml: üstteki `<!-- DEMO adresleri ... -->` yorumu
    - robots.txt: `# TAŞIMA:` satırı
 5. Kontrol:
    ```bash
-   # Yalnızca 11 geliştirici bağlantısı (href="https://unalozturk.com") kalmalı:
+   # Yalnızca 10 geliştirici bağlantısı (href="https://unalozturk.com") kalmalı:
    grep -rn "unalozturk.com" --include=*.html --include=*.xml --include=*.txt .
    # noindex yalnızca 404.html'de kalmalı:
    grep -rln 'name="robots"' --include=*.html .
