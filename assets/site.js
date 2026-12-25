@@ -2,22 +2,19 @@
 
 const header = document.querySelector('.site-header');
 
+// The header gathers into a capsule once the page has scrolled a little (styles: src/tailwind.css).
+// Two thresholds, so it does not flicker back and forth when the scroll rests on the edge.
 if (header) {
-  const updateHeaderBackground = () => {
-    header.toggleAttribute('data-scrolled', window.scrollY > 0);
+  const updateHeader = () => {
+    if (window.scrollY > 28) header.toggleAttribute('data-scrolled', true);
+    else if (window.scrollY < 10) header.toggleAttribute('data-scrolled', false);
   };
 
-  updateHeaderBackground();
-  window.addEventListener('scroll', updateHeaderBackground, { passive: true });
-  window.addEventListener('pageshow', updateHeaderBackground);
-
-  if ('ResizeObserver' in window) {
-    const observer = new ResizeObserver(() => {
-      const height = Math.ceil(header.getBoundingClientRect().height);
-      document.documentElement.style.setProperty('--site-header-height', `${height}px`);
-    });
-    observer.observe(header);
-  }
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
+  window.addEventListener('pageshow', updateHeader);
+  // Turn the transition on only after the first paint, so nothing moves while the page loads.
+  requestAnimationFrame(() => requestAnimationFrame(() => header.toggleAttribute('data-ready', true)));
 }
 
 const menu = document.querySelector('[data-mobile-menu]');

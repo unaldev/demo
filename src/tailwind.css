@@ -76,8 +76,14 @@
     --intro-hills-min-height: 10rem;
     --intro-hills-overlap: max(-2rem, -2.2vw);
     scroll-behavior: smooth;
+    --site-header-height: 4.25rem;
     color-scheme: light;
-    scroll-padding-block-start: var(--site-header-height, 5rem);
+    scroll-padding-block-start: var(--site-header-height);
+  }
+  @media (min-width: 62rem) {
+    :root {
+      --site-header-height: 4.9rem;
+    }
   }
   /* Large screens: everything is sized in rem, so growing the root size scales text, spacing and
      column widths together. Only applies above 120rem (1920px), so smaller screens are untouched.
@@ -262,14 +268,16 @@
     bottom: 0;
     inset-block-start: -9rem;
   }
-  .site-header:not([data-scrolled]):has(+ main > .hero-with-hills, + main > .process-introduction) {
-    @apply bg-transparent;
+  /* the header is see-through at the top of a page, so the first section's texture reaches up behind it
+     (.hero-with-hills and .process-introduction already do this with their :before) */
+  main > :is(.about-introduction, .contact-introduction) {
+    margin-block-start: calc(-1 * var(--site-header-height));
+    padding-block-start: calc(var(--section-padding) + var(--site-header-height));
   }
-  .site-header:has(+ main > .about-introduction) {
-    @apply bg-paper;
-  }
-  .site-header:has(+ main > .process-introduction) {
-    background-color: #fcefe6;
+  main:has(> :is(.press-hero, .press-article, .information-page)) {
+    @apply bg-aqua;
+    margin-block-start: calc(-1 * var(--site-header-height));
+    padding-block-start: var(--site-header-height);
   }
   @supports ((-webkit-mask-image: none) or (mask-image: none)) {
     .section-wave {
@@ -339,41 +347,87 @@
   .skip-link:focus-visible {
     outline-color: var(--color-ink);
   }
+  /* Header: plain and see-through at the top of the page; once the page scrolls (data-scrolled, set in
+     site.js) or the mobile menu opens, the same row gathers into a floating capsule in the page's own colour. */
   .site-header {
-    @apply sticky z-20 bg-aqua;
+    --header-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --capsule-color: var(--color-aqua);
+    --capsule-ring: 0 0 0 1px color-mix(in srgb, var(--color-brand) 14%, transparent);
+    @apply pointer-events-none sticky z-20;
     top: 0;
   }
-  .site-header[data-scrolled] {
-    box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--color-brand) 14%, transparent);
+  .site-header:has(+ main > .process-introduction) {
+    --capsule-color: #fcefe6;
+  }
+  .site-header:has(+ main > .about-introduction) {
+    --capsule-color: #fdf6e6;
   }
   .header-inner {
-    @apply relative mx-auto grid min-w-0 items-center;
+    @apply pointer-events-auto relative mx-auto grid min-w-0 items-center;
     width: min(calc(100% - 2 * var(--page-gutter)), var(--content-width));
-    grid-template-columns: minmax(2.75rem, 1fr) minmax(0, 15.5rem) minmax(2.75rem, 1fr);
-    gap: min(2vw, 1.25rem);
-    padding-block: clamp(0.45rem, 0.83vw, 0.72rem);
+    height: var(--site-header-height);
+    grid-template-columns: minmax(0, 1fr) 3rem minmax(0, 1fr);
+    transition:
+      width 0.5s var(--header-ease),
+      padding 0.5s var(--header-ease);
   }
-  .desktop-navigation,
-  .header-contact {
-    @apply hidden;
+  .header-inner:before {
+    content: '';
+    @apply absolute rounded-full border border-transparent;
+    inset: 0.4rem 0;
+    background-color: var(--capsule-color);
+    box-shadow:
+      var(--capsule-ring),
+      0 0.6rem 1.8rem -0.6rem #003a3247;
+    opacity: 0;
+    transition: opacity 0.35s var(--header-ease);
+  }
+  .site-header:is([data-scrolled], :has(.mobile-menu[open])) .header-inner {
+    width: min(calc(100% - 1.25rem), 60rem);
+  }
+  .site-header:is([data-scrolled], :has(.mobile-menu[open])) .header-inner:before {
+    opacity: 1;
+  }
+  /* no animation on page load; site.js adds data-ready after the first paint */
+  .site-header:not([data-ready]) *,
+  .site-header:not([data-ready]) :before {
+    transition: none;
+  }
+  .header-nav {
+    @apply relative hidden;
+  }
+  .header-nav-end {
+    grid-area: 1/3;
+    justify-self: flex-end;
   }
   .header-links {
-    @apply flex flex-wrap items-center gap-x-5;
-    row-gap: var(--spacing);
-    font-size: clamp(0.87rem, 1.19vw, 1.05rem);
+    @apply flex items-center font-medium whitespace-nowrap;
+    gap: clamp(1.4rem, 2.3vw, 2.25rem);
+    font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+    transition: gap 0.5s var(--header-ease);
   }
-  .header-links a {
-    @apply py-2;
-    display: inline-block;
+  .header-links a:not(.button) {
+    @apply inline-block py-2.5;
   }
-  .header-links a:hover,
+  .header-links .button {
+    padding: 0.6rem 1.45rem;
+    transition-duration: 0.3s;
+  }
+  .header-links a:is(:hover, [aria-current]),
+  .mobile-links a:is(:hover, [aria-current]) {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.4em;
+  }
+  .header-links .button:not([aria-current]) {
+    text-decoration-line: none;
+  }
   .header-links a[aria-current],
+  .mobile-links a[aria-current] {
+    text-decoration-color: #d98a1f;
+  }
   .footer-links a:hover,
   .footer-links a[aria-current] {
     text-decoration-line: underline;
-  }
-  .header-contact {
-    justify-self: flex-end;
   }
   .footer-wordmark {
     @apply relative flex min-w-0 flex-col items-center text-center text-brand;
@@ -384,7 +438,7 @@
     @apply relative mx-auto flex size-12 items-center justify-center rounded-full;
     grid-area: 1/2;
   }
-  /* "Gözen" and "Durmuş" beside the logo: always shown below 62rem, revealed on hover/focus from 62rem up */
+  /* "Gözen" and "Durmuş" on either side of the logo, which stays on the page's centre line */
   .site-logo:before,
   .site-logo:after {
     @apply pointer-events-none absolute font-heading whitespace-nowrap text-brand;
@@ -408,6 +462,10 @@
   }
   .site-logo img {
     @apply w-full;
+    transition: transform 0.5s var(--header-ease);
+  }
+  .site-header:is([data-scrolled], :has(.mobile-menu[open])) .site-logo img {
+    transform: scale(0.88);
   }
   .wordmark-name {
     @apply font-heading;
@@ -423,10 +481,16 @@
   .mobile-menu {
     grid-area: 1/3;
     justify-self: flex-end;
+    transition: padding 0.5s var(--header-ease);
+  }
+  .site-header:is([data-scrolled], :has(.mobile-menu[open])) .mobile-menu {
+    padding-inline-end: 1.1rem;
   }
   .menu-toggle {
-    @apply flex size-11 list-none flex-col items-center justify-center rounded-full;
+    @apply relative flex size-11 list-none flex-col items-center justify-center rounded-full;
     gap: 5px;
+    /* lines up the icon, not its 44px tap area, with the page edge */
+    margin-inline-end: -0.6rem;
   }
   .menu-toggle::-webkit-details-marker {
     @apply hidden;
@@ -447,20 +511,31 @@
   .mobile-menu[open] .menu-toggle span:last-child {
     transform: translateY(-6px) rotate(-45deg);
   }
+  /* a rounded card below the capsule */
   .mobile-navigation {
-    @apply absolute z-10 bg-aqua px-5 pt-3 pb-6 text-center;
-    inset: 100% calc(-1 * var(--page-gutter)) auto;
-    max-height: min(75dvh, calc(100dvh - var(--site-header-height, 5rem)));
+    @apply absolute z-10 text-center;
+    inset: calc(100% + 0.15rem) 0 auto;
+    padding: 1rem 1.25rem 1.25rem;
+    max-height: calc(100dvh - var(--site-header-height) - 1rem);
     overflow: auto;
-    box-shadow: 0 1.25rem 1.5rem #003a3112;
+    border-radius: 1.75rem;
+    background-color: var(--capsule-color);
+    box-shadow:
+      var(--capsule-ring),
+      0 1.2rem 2.4rem -0.8rem #003a3259;
+  }
+  .mobile-menu[open] .mobile-navigation {
+    animation: menu-card 0.28s var(--header-ease);
+  }
+  @keyframes menu-card {
+    from {
+      opacity: 0;
+      transform: translateY(-0.5rem);
+    }
   }
   .mobile-links a {
     @apply block py-2.5 font-heading;
     font-size: clamp(1.12rem, 5.6vw, 1.52rem);
-  }
-  .mobile-links a:hover,
-  .mobile-links a[aria-current] {
-    text-decoration-line: underline;
   }
   .page-hero {
     @apply relative isolate grid items-start text-center;
@@ -1319,42 +1394,47 @@
   }
   @media (min-width: 62rem) {
     .header-inner {
-      grid-template-columns: minmax(0, 1fr) clamp(11rem, 50vw - 20rem, 16rem) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) clamp(13.5rem, 19vw, 16rem) minmax(0, 1fr);
     }
-    .desktop-navigation,
-    .header-contact {
+    .header-inner:before {
+      inset-block: 0.5rem;
+    }
+    .site-header[data-scrolled] .header-inner {
+      padding-inline: 0.56rem;
+    }
+    .header-nav {
       @apply block;
+    }
+    .header-nav:first-child {
+      transition: padding 0.5s var(--header-ease);
+    }
+    .site-header[data-scrolled] .header-nav:first-child {
+      padding-inline-start: 1.35rem;
+    }
+    .site-header[data-scrolled] .header-links {
+      gap: 1.6rem;
+    }
+    .site-header[data-scrolled] .header-links .button,
+    .header-links .button[aria-current] {
+      @apply border-brand bg-brand text-paper;
+    }
+    .site-header .header-links .button:hover {
+      @apply border-ink bg-ink text-paper;
     }
     .mobile-menu {
       @apply hidden;
     }
-    .site-logo:focus-visible {
-      --logo-name-visible: 1;
+    .site-logo {
+      @apply size-13.5;
     }
     .site-logo:before,
     .site-logo:after {
-      opacity: var(--logo-name-visible, 0);
-      font-size: clamp(1rem, 1.5vw, 1.2rem);
-      transition: opacity 0.18s ease-out;
-    }
-    .site-logo:before {
-      inset-inline-end: calc(100% + 0.55rem);
-    }
-    .site-logo:after {
-      inset-inline-start: calc(100% + 0.55rem);
-    }
-    @media (hover: hover) and (pointer: fine) {
-      .site-logo:hover {
-        --logo-name-visible: 1;
-      }
+      font-size: clamp(1.05rem, 1.5vw, 1.2rem);
     }
   }
   @media (min-width: 68.75rem) {
     .press-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    .site-logo {
-      @apply size-13.5;
     }
   }
   @media (min-width: 128rem) {
@@ -1423,14 +1503,17 @@
       --page-gutter: 0.8rem;
       --font-display: clamp(1.58rem, 9.25vw, 2rem);
     }
-    .header-inner {
-      gap: 0.3rem;
-    }
     .button {
       @apply px-4;
     }
     .footer-links {
       grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+  }
+  /* without JavaScript nothing can gather the header into the capsule, so it stays at the top of the page */
+  @media (scripting: none) {
+    .site-header {
+      position: relative;
     }
   }
   @media (prefers-reduced-motion: reduce) {
