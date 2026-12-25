@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://unalozturk.com/sitemap.xml
-# TAŞIMA: Sitemap: https://gozendurmus.com/sitemap.xml
+Sitemap: https://gozendurmus.com/sitemap.xml

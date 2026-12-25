@@ -1,31 +1,30 @@
 <?xml version='1.0' encoding='utf-8'?>
-<!-- DEMO adresleri (unalozturk.com). TAŞIMA: tüm https://unalozturk.com/ adreslerini https://gozendurmus.com/ yapın, ör. <loc>https://gozendurmus.com/hakkinda/</loc> -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://unalozturk.com/</loc>
+    <loc>https://gozendurmus.com/</loc>
   </url>
   <url>
-    <loc>https://unalozturk.com/basinda/</loc>
+    <loc>https://gozendurmus.com/basinda/</loc>
   </url>
   <url>
-    <loc>https://unalozturk.com/basinda/haberler/</loc>
+    <loc>https://gozendurmus.com/basinda/haberler/</loc>
   </url>
   <url>
-    <loc>https://unalozturk.com/basinda/milliyet-pembenar/</loc>
+    <loc>https://gozendurmus.com/basinda/milliyet-pembenar/</loc>
   </url>
   <url>
-    <loc>https://unalozturk.com/basinda/sondakika/</loc>
+    <loc>https://gozendurmus.com/basinda/sondakika/</loc>
   </url>
   <url>
-    <loc>https://unalozturk.com/danismanlik/</loc>
+    <loc>https://gozendurmus.com/danismanlik/</loc>
   </url>
   <url>
-    <loc>https://unalozturk.com/hakkinda/</loc>
+    <loc>https://gozendurmus.com/hakkinda/</loc>
   </url>
   <url>
-    <loc>https://unalozturk.com/iletisim/</loc>
+    <loc>https://gozendurmus.com/iletisim/</loc>
   </url>
   <url>
-    <loc>https://unalozturk.com/surec/</loc>
+    <loc>https://gozendurmus.com/surec/</loc>
   </url>
 </urlset>
