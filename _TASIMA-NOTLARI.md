@@ -1,187 +1,193 @@
-# Proje notları: yapılan değişiklikler, yapılacaklar ve alan adı taşıma
+# Site notları: gozendurmus.com
 
-- **Şu an:** Site demo olarak **https://unalozturk.com** adresinde yayında. Koddaki bütün canlı adresler unalozturk.com.
-- **İleride:** Asıl alan adı **gozendurmus.com** olacak. Gereken adresler, kodda `<!-- TAŞIMA: ... -->` yorumları içinde hazır duruyor.
+Son güncelleme: 25 Aralık 2026
 
-> Dosya adı `_` ile başlıyor: GitHub Pages siteyi varsayılan Jekyll derlemesiyle yayınladığı sürece bu dosya sitede görünmez.
-> (Repoya ileride `.nojekyll` eklenirse dosya `/_TASIMA-NOTLARI.md` adresinden açılabilir hâle gelir.)
+> Bu dosya GitHub'da herkese açık. Buraya şifre, telefon, e-posta ya da özel bilgi yazmayın.
+> Adı `_` ile başladığı için sitede görünmez. Repoya `.nojekyll` eklenirse görünür hâle gelir, eklemeyin.
 
----
+| | |
+|---|---|
+| Adres | https://gozendurmus.com |
+| Repo | github.com/unaldev/demo (`main` dalı) |
+| Yayın | GitHub Pages, her `git push` sonrası kendiliğinden |
+| Alan adı ve DNS | hosting.com.tr |
+| Site | Düz HTML + Tailwind CSS v4 + küçük bir JavaScript dosyası |
 
-## 1. Yapılan değişiklikler (14 Aralık 2026)
-
-### Erişilebilirlik
-- **404.html:** Menüde ve alt bilgide "Ana Sayfa" bağlantısındaki `aria-current="page"` kaldırıldı.
-  Önceden 404 sayfası, ana sayfadaymış gibi davranıyordu: bağlantı altı çiziliydi ve ekran okuyucu "geçerli sayfa" diyordu.
-- **basinda/milliyet-pembenar, basinda/sondakika, basinda/haberler:** "Basında" bağlantısında (masaüstü menü, mobil menü, alt bilgi) `aria-current="page"` yerine `aria-current="true"` kullanıldı.
-  Alt sayfa için doğru değer bu. Görünüm değişmedi; yalnızca ekran okuyucunun söylediği düzeldi.
-
-### Görseller ve CSS
-- `peach-wash-*.webp` ile `process-wash-*.webp` byte byte aynıydı.
-  Süreç sayfası artık `peach-wash-*.webp` kullanıyor (`src/tailwind.css` iki satır; `assets/site.css` yeniden derlendi).
-  Ekran görüntüleri öncekiyle piksel piksel aynı.
-- Kullanılmayan görseller silindi: `process-wash-750/1500`, `aurora-*`, `piano-*`, `reaching-hands-*` (11 dosya).
-- **Yeni paylaşım (link önizleme) görselleri**, 1200×630 JPEG; sitenin fontları, suluboya dokuları ve logosuyla hazırlandı:
-  - `assets/og-ana-sayfa.jpg` → Ana Sayfa
-  - `assets/og-hakkinda.jpg` → Hakkında
-  - `assets/og-genel.jpg` → diğer 7 sayfa (Çalışma Alanları, Süreç, Basında ve 3 haber sayfası, İletişim)
-- 10 sayfanın `<head>` bölümüne şu etiketler eklendi: `og:image:type`, `og:image:width` (1200), `og:image:height` (630) ve `twitter:card` (`summary_large_image`).
-  Her sayfanın `og:image:alt` metni de yeni görsele göre güncellendi.
-
-### Alan adı ve arama motorları
-- Bütün canlı adresler **unalozturk.com**:
-  - 10 sayfada `canonical` ve `og:url`
-  - Ana Sayfa ve Hakkında'daki JSON-LD
-  - `og:image`
-  - `sitemap.xml` ve `robots.txt`
-  Önceden bunların bir kısmı, henüz yayında olmayan psikologgozendurmus.com'u gösteriyordu.
-- Her adresin gozendurmus.com karşılığı, hemen yanında `<!-- TAŞIMA: ... -->` yorumu olarak duruyor:
-  - `sitemap.xml`: en üstte bir XML yorumu.
-  - `robots.txt`: `# TAŞIMA:` satırı.
-- **Demo süresince `noindex`:** 10 sayfaya `<meta name="robots" content="noindex" />` eklendi. Google demoyu dizine almaz.
-  404.html'de bu etiket zaten vardı ve hep kalmalı.
-
-### Bilerek değiştirilmeyenler
-- Alt bilgideki "Psikoloji Konularına Yaklaşım / Süreci İnceleyin" bölümü olduğu gibi kaldı.
-- Ana Sayfa'daki tanıtım paragrafı olduğu gibi kaldı (Hakkında'daki ilk paragrafla aynı).
-- Sayfa ağırlıkları (masaüstü ~1,3 MB, mobil ~0,5 MB) şimdilik yeterli bulundu.
-- İletişim sayfasında yalnızca sosyal medya bağlantıları var; bu bilinçli bir tercih.
-- "Designed & Developed by" bağlantısı (`href="https://unalozturk.com"`, sonunda `/` yok) geliştirici bağlantısı.
-  Taşımada da **değişmeyecek**.
-
-### İçerik düzenlemeleri (14 Aralık 2026, ikinci tur)
-- **Bilgilendirme sayfası kaldırıldı.** Alt bilgideki bağlantısı (10 sayfa), Çalışma Alanları SSS'sindeki
-  "Bilgilendirme sayfasını açın" bağlantısı ve `sitemap.xml` kaydı silindi. "Bu site bilgilendirme amaçlıdır…" uyarısı
-  her sayfanın alt bilgisinde ve SSS cevabında duruyor. `information-page` stili 404 sayfasında kullanıldığı için CSS'te kaldı.
-- **Ana Sayfa:** Çalışma Alanları özetine "yaşam motivasyonu" eklendi.
-- **Çalışma Alanları:** Yazım birliği: "öz-yeterlilik" → "özyeterlik", "öz bakım" → "özbakım".
-- **Süreç:** Yalnızca bu sayfanın alt bilgisindeki kutu, kendine bağlantı vermesin diye Çalışma Alanları'na yönlendiriyor.
-  Diğer sayfaların alt bilgisi aynı.
-- **Basın sayfaları:** Haberler.com sayfasının açıklaması ve konu maddeleri kaynaktaki yazıyla uyumlu hâle getirildi
-  (açıklama etiketi ve paylaşım metni dahil). Üç haber sayfasında "Röportajın konuları" başlığı "Öne çıkan konular" oldu.
-  Basında sayfasının açıklama etiketi ve paylaşım metni ile Ana Sayfa'daki Basında kartı artık haberleri de anıyor
-  ("haberler, röportajlar ve söyleşiler"). Milliyet sayfasındaki maddeler olduğu gibi kaldı.
-- **CV bilgileri:** Hakkında'daki "Gözen Durmuş’un Hikâyesi" listesine "Klinik deneyim" ve "Süpervizyon ve mesleki eğitim"
-  maddeleri eklendi. Süreç'teki "Bilimsel bilgiden yararlanmak" adımına bir cümle, Çalışma Alanları SSS'sindeki eğitim
-  geçmişi cevabına stajlar, süpervizyon ve mesleki eğitimler eklendi. Telefon, e-posta ve sağlık bilgisi kullanılmadı.
+**Durum:** Kod taşındı, DNS kayıtları girildi. GitHub'ın alan adını doğrulaması ve güvenlik sertifikası bekleniyor.
 
 ---
 
-## 2. Şimdi yapılacaklar
+## 1. Yapılacaklar
 
-- [x] Artık hiçbir yerde kullanılmayan eski paylaşım fotoğraflarını sil:
-  ```bash
-  git rm assets/gozen-durmus-768.jpg assets/gozen-durmus-home.jpg
-  ```
-  `gozen-durmus-768.jpg` silinmesi istenmişti. `gozen-durmus-home.jpg` da yeni görsellerle boşa çıktı.
-  Not: `gozen-durmus-about-books.jpg` **kalmalı**. Hakkında sayfasındaki JSON-LD (`"image"`) bu dosyayı kullanıyor.
-- [x] `Claude outputs/` klasörünü sil (`.gitignore`'da; yayına çıkmıyor).
-- [ ] Tüm değişiklikleri commit + push et. ("remove bilgilendirme" commit'i gönderildi; ondan sonraki içerik
-  düzenlemeleri henüz commit edilmedi.)
-- [ ] Yayından sonra paylaşım önizlemesini kontrol et ve önbelleği yenile:
-  https://developers.facebook.com/tools/debug/ ve https://www.linkedin.com/post-inspector/
-  (WhatsApp eski önizlemeyi bir süre önbellekte tutabilir.)
+### Site açılınca (GitHub)
 
----
+- [ ] Settings > Pages: "DNS check unsuccessful" yazıyorsa **Check again**'e bas. Alan adını silip yeniden ekleme.
+- [ ] Aynı sayfada **Enforce HTTPS** kutusunu işaretle.
+- [ ] https://gozendurmus.com açılıyor.
+- [ ] https://www.gozendurmus.com ana adrese yönleniyor.
+- [ ] http:// ile girince https:// adresine geçiyor.
+- [ ] Olmayan bir adres (`/deneme`) "Sayfa bulunamadı" sayfasını gösteriyor.
+- [ ] Menü, videolar ve bağlantılar telefonda da çalışıyor (varsa iPhone'da Safari ile de bak).
 
-## 3. Taşıma günü: unalozturk.com → gozendurmus.com
+### Siteyi Google'a tanıtma (Search Console)
 
-### 3.1 Kod
+Google'ın site sahipleri için ücretsiz paneli. Gözen Hanım'ın Google hesabıyla açılması daha doğru.
 
-1. `CNAME` dosyasının içeriğini tek satır olarak `gozendurmus.com` yap.
-2. Bütün dosyalarda `https://unalozturk.com/` (**sonunda `/` olan**) → `https://gozendurmus.com/` olarak değiştir.
-   Bu değişiklik şunları kapsar: canonical, og:url, og:image, JSON-LD, sitemap.xml ve robots.txt.
-   Geliştirici bağlantısı `https://unalozturk.com` sonunda `/` olmadığı için bu değişiklikten etkilenmez.
-   ```bash
-   grep -rl "https://unalozturk.com/" --include=*.html --include=*.xml --include=*.txt . \
-     | xargs sed -i 's#https://unalozturk.com/#https://gozendurmus.com/#g'
-   ```
-   macOS'ta `sed -i ''` kullan.
-3. 9 sayfada `noindex` satırını ve üstündeki `<!-- DEMO: ... -->` yorumunu sil. **404.html'deki `noindex` kalsın.**
-4. Artık gereksiz olan `TAŞIMA:` yorumlarını sil:
-   - HTML: `<!-- TAŞIMA: ... -->`
-   - sitemap.xml: üstteki `<!-- DEMO adresleri ... -->` yorumu
-   - robots.txt: `# TAŞIMA:` satırı
-5. Kontrol:
-   ```bash
-   # Yalnızca 10 geliştirici bağlantısı (href="https://unalozturk.com") kalmalı:
-   grep -rn "unalozturk.com" --include=*.html --include=*.xml --include=*.txt .
-   # noindex yalnızca 404.html'de kalmalı:
-   grep -rln 'name="robots"' --include=*.html .
-   # TAŞIMA/DEMO yorumu kalmamalı:
-   grep -rn "TAŞIMA\|DEMO" --include=*.html --include=*.xml --include=*.txt .
-   ```
-6. Commit + push.
+- [ ] search.google.com/search-console > mülk ekle > **Alan** > `gozendurmus.com` (başına https ya da www koyma).
+- [ ] Google'ın verdiği `google-site-verification=...` kodunu kopyala.
+- [ ] hosting.com.tr DNS sayfasında **yeni** kayıt ekle: tür `TXT`, ad `@`, değer kopyalanan kod.
+      `v=spf1` ile başlayan TXT kaydı e-posta içindir, onu silme ve değiştirme.
+- [ ] Google'a dönüp **Doğrula**'ya bas. Olmazsa birkaç saat sonra yeniden dene. Kaydı sonradan da silme.
+- [ ] **Site Haritaları** bölümünde `https://gozendurmus.com/sitemap.xml` adresini gönder.
+- [ ] **URL denetimi** ile şu sayfalar için dizine ekleme iste: `/`, `/hakkinda/`, `/danismanlik/`.
+- [ ] Bir iki hafta sonra Google'da `site:gozendurmus.com` ara, sayfalar çıkıyor mu bak.
 
-### 3.2 DNS (alan adının satın alındığı firmanın panelinde)
+### Paylaşım ve profiller
 
-Kök alan adı (`gozendurmus.com`) için 4 adet **A** kaydı:
+- [ ] Instagram, YouTube ve LinkedIn profillerine `gozendurmus.com` adresini ekle.
+- [ ] Bağlantı önizlemesini kontrol et:
+      https://developers.facebook.com/tools/debug/ ve https://www.linkedin.com/post-inspector/
+      (WhatsApp eski önizlemeyi bir süre saklayabilir.)
 
-```
-@   A   185.199.108.153
-@   A   185.199.109.153
-@   A   185.199.110.153
-@   A   185.199.111.153
-```
+### Güvenlik
 
-İsteğe bağlı IPv6 için 4 adet **AAAA** kaydı:
+- [ ] hosting.com.tr'de alan adının otomatik yenilenmesini aç. Süresi dolarsa site kapanır.
+- [ ] GitHub hesap ayarları > Pages > Verified domains: `gozendurmus.com` adresini doğrula.
+      Başkasının bu alan adını kendi reposuna bağlamasını önler.
 
-```
-@   AAAA   2606:50c0:8000::153
-@   AAAA   2606:50c0:8001::153
-@   AAAA   2606:50c0:8002::153
-@   AAAA   2606:50c0:8003::153
-```
+### İsteğe bağlı
 
-`www` için bir **CNAME** kaydı (www.gozendurmus.com → gozendurmus.com yönlendirmesi için):
-
-```
-www   CNAME   unaldev.github.io
-```
-
-Bu adreste çakışan eski A/AAAA/CNAME kayıtları varsa (ör. firmanın park sayfası) silinmeli.
-IP adreslerini taşıma günü GitHub'ın resmi sayfasından tekrar kontrol et:
-https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site
-
-### 3.3 GitHub ayarları
-
-1. Repo → **Settings → Pages → Custom domain**: `gozendurmus.com` yazıp kaydet
-   (CNAME dosyası push edildiyse burada otomatik görünür).
-2. DNS doğrulanınca **Enforce HTTPS** kutusunu işaretle. Sertifikanın çıkması bir saati bulabilir.
-3. Önerilir: Hesap ayarlarından **Settings → Pages → Verified domains** bölümünde `gozendurmus.com`'u doğrula
-   (başkasının bu alan adını kendi reposuna bağlamasını önler).
-
-### 3.4 Taşıma sonrası kontroller
-
-- [ ] `https://gozendurmus.com` ve `https://www.gozendurmus.com` açılıyor; www, kök adrese yönleniyor.
-- [ ] Rastgele bir adres (`/olmayan-sayfa`) 404 sayfasını düzgün gösteriyor.
-- [ ] Sayfa kaynağında `noindex` yok (404 hariç).
-- [ ] Paylaşım önizlemesi yeni görselle ve gozendurmus.com adresiyle geliyor.
-      Facebook Sharing Debugger ve LinkedIn Post Inspector ile önbelleği yenile.
-- [ ] Google Search Console'a `gozendurmus.com` eklendi, `https://gozendurmus.com/sitemap.xml` gönderildi.
-
-### 3.5 unalozturk.com ne olacak?
-
-GitHub Pages bir repoya tek alan adı bağlar. CNAME değişince bu repo artık unalozturk.com'da yayınlanmaz.
-Demo sırasında paylaşılmış unalozturk.com linkleri o andan sonra bu siteyi göstermez.
-unalozturk.com başka bir repoya (ör. geliştirici sitesine) bağlanacaksa ayrıca ayarlanmalı.
+- [ ] Bing Webmaster Tools'a siteyi ekle (Search Console'dan aktarabiliyor).
+- [ ] Çalışma alanlarındaki konular için ayrı yazılar. Google'da konu aramalarında çıkmanın en etkili yolu.
+- [ ] Alt sayfalara BreadcrumbList yapısal verisi (Google sonucunda sayfa yolunu gösterebilir).
+- [ ] Süreç > Konu Başlıkları listesine Beden Algısı ve Yaşam Motivasyonu. Şu an bu ikisi listede yok.
 
 ---
 
-## 4. İsteğe bağlı, karar verilmemiş işler
+## 2. DNS
 
-- **Süreç → Konu Başlıkları (tekrar değerlendirilecek):** 4 bağlantı doğru bölümlere gidiyor, ama adları açtıkları
-  Çalışma Alanları başlıklarından farklı ("Aile içi iletişim ve sınırlar" → "Aile ve Çift İlişkileri" gibi).
-  Beden Algısı ile Yaşam Motivasyonu bu listede yok.
+25 Aralık 2026'da kontrol edildi, hepsi doğru:
 
-- **BreadcrumbList (yapısal veri):** Alt sayfalara eklenirse Google arama sonuçlarında adres yerine
-  "Gözen Durmuş › Basında › Milliyet PembeNar" gibi bir yol gösterebilir.
-  Demo `noindex` olduğu için şimdi bir faydası yok. Taşıma sırasında gozendurmus.com adresleriyle eklenmesi önerilir.
+| Tür | Ad | Değer |
+|---|---|---|
+| A | `@` | 185.199.108.153 |
+| A | `@` | 185.199.109.153 |
+| A | `@` | 185.199.110.153 |
+| A | `@` | 185.199.111.153 |
+| CNAME | `www` | unaldev.github.io |
+| MX | `@` | mail.gozendurmus.com (e-posta) |
+| TXT | `@` | `v=spf1 ...` (e-posta) |
+
+Ad sunucuları (NS): `p1.hosting.com.tr` ve `p2.hosting.com.tr`. Değiştirmeyin.
+
+`unaldev.github.io` doğru değer: www adresi GitHub'daki hesaba gider, hangi sitenin açılacağını repodaki `CNAME` dosyası belirler.
+
+**Kontrol etmek için:**
+
+```bash
+dig +short gozendurmus.com          # dört adet 185.199... adresi çıkmalı
+dig +short www.gozendurmus.com      # unaldev.github.io ile başlamalı
+dig +short NS gozendurmus.com       # p1 ve p2.hosting.com.tr çıkmalı
+```
+
+Tarayıcıdan: https://dns.google/query?name=gozendurmus.com
+
+**Site açılmazsa sırayla bakın:**
+
+1. Yukarıdaki kayıtlar duruyor mu?
+2. Repoda `CNAME` dosyası var mı, içinde yalnızca `gozendurmus.com` mu yazıyor?
+3. GitHub > Settings > Pages sayfasında hata var mı?
+4. Alan adının süresi dolmuş mu?
 
 ---
 
-## 5. Ek: Paylaşım görsellerini yeniden üretmek
+## 3. Siteyi güncelleme
 
-Görseller sitenin kendi dosyalarıyla (Corben ve Kumbh Sans fontları, `hero-wash`, `hero-hills`, `paper`, `gold-brush`, `peach-brush`, yaprak görselleri ve logo) 1200×630 HTML olarak tasarlandı.
-Ekran görüntüsü JPEG olarak alındı (kalite ~86, 75–112 KB). Metin ya da fotoğraf değişirse aynı ölçüde yeniden üretilmeli.
-`og:image:width` / `og:image:height` etiketleri 1200 / 630 varsayıyor.
+```bash
+cd ~/Desktop/demo
+git add .
+git commit -m "ne değiştiyse kısaca"
+git push
+```
+
+Değişiklik bir iki dakikada yayına çıkar. Eski hâli görünürse 10 dakika bekleyip Ctrl+Shift+R yapın.
+
+**Stil değişirse** `src/tailwind.css` düzenlenir, `assets/site.css` elle değiştirilmez:
+
+```bash
+npm install      # yalnızca ilk seferde
+npm run build
+```
+
+**Bilgisayarda görmek için:** `python3 -m http.server 8000`, sonra http://localhost:8000
+
+### Yeni sayfa eklerken
+
+- [ ] Başlık: `Sayfa adı | Psikolog Gözen Durmuş`. `<title>` ve `og:title` aynı olmalı.
+- [ ] Kendine ait açıklama: `description` ve `og:description` aynı olmalı (en çok ~155 karakter).
+- [ ] `canonical` ve `og:url` sayfanın kendi adresi, sonunda `/` ile.
+- [ ] Yazı tipi için dört `preload` satırı ve menü, başka bir sayfadan aynen.
+- [ ] Sayfada tek `h1`.
+- [ ] Adresi `sitemap.xml` dosyasına ekle.
+- [ ] Menüye de eklenecekse 10 sayfanın hepsinde (üst menü, telefon menüsü, alt bilgi) ekle.
+
+### Basında sayfasına video eklerken
+
+- Kapak görseli iki boyutta: `assets/video-ad-1280.webp` (1280×720) ve `assets/video-ad-640.webp`.
+- Mevcut bir video kartını kopyalayıp YouTube kimliğini (`href` ve `data-youtube-id`), görseli, kanal adını ve başlığı değiştirin.
+- Sıra: Katarsis en başta, sonrası izlenme sayısına göre.
+
+### Alan adı ya da unvan değişirse
+
+- Adres: `canonical`, `og:url`, `og:image`, JSON-LD, `sitemap.xml`, `robots.txt`, `CNAME`.
+- Unvan: ana sayfa başlığı, açıklamalar, alt bilgi, Hakkında'daki JSON-LD ve üç paylaşım görseli.
+
+---
+
+## 4. Düzenli kontrol
+
+**Ayda bir**
+- [ ] Search Console'da hata uyarısı var mı?
+- [ ] Basında sayfasındaki videolar ve haber bağlantıları açılıyor mu?
+- [ ] Instagram, YouTube ve LinkedIn bağlantıları doğru hesaplara gidiyor mu?
+
+**Altı ayda bir**
+- [ ] Hakkında'daki eğitim, staj ve süpervizyon bilgileri güncel mi?
+- [ ] DNS kayıtları yerinde mi? (Bölüm 2)
+
+**Yılda bir**
+- [ ] Alan adı yenilendi mi?
+
+---
+
+## 5. Bilerek böyle
+
+- **İletişim** sayfasında yalnızca sosyal medya bağlantıları var.
+- **Süreç** sayfasının başlığı menüdeki adla aynı: "Süreç".
+- **Menü** sayfanın başında zeminsiz, kaydırınca sayfanın kendi renginde kapsül oluyor.
+- **Yazım:** Düzeltme işareti kullanılmıyor (hikaye, bakış; "â" yok).
+- **Alt bilgi:** "Psikoloji Konularına Yaklaşım" kutusu iki sayfada farklı. Ana sayfada Hakkında'ya, Süreç'te Çalışma Alanları'na gidiyor.
+- **noindex** yalnızca `404.html` dosyasında, orada kalmalı.
+- **Geliştirici bağlantısı** (`https://unalozturk.com`) alan adı değişse de aynı kalır.
+- `gozen-durmus-about-books.jpg` sayfada görünmese de silinmemeli, Hakkında'daki JSON-LD kullanıyor.
+
+**Paylaşım görselleri:** 1200×630 JPEG (`og-ana-sayfa`, `og-hakkinda`, `og-genel`). Sitenin yazı tipleri, suluboya dokuları ve logosuyla hazırlandı. İsim, unvan ya da fotoğraf değişirse aynı ölçüde yeniden üretilmeli.
+
+---
+
+## 6. Geçmiş
+
+**25 Aralık 2026**
+- Alan adı unalozturk.com'dan gozendurmus.com'a taşındı: bütün adresler değişti, `noindex` kaldırıldı.
+- Yeni üst menü.
+- Çalışma alanlarına depresyon ve anksiyete bozukluğu, çocuk ve ergen ruh sağlığı, DEHB ve travma eklendi. Bütün sayfaların metinleri gözden geçirildi.
+- Basında sayfasına Katarsis X-TRA videosu eklendi, videolar sıralandı.
+- Sayfa başlıklarına "Psikolog" eklendi.
+- Yazı tipleri önceden yükleniyor, sayfa açılırken yazılar kaymıyor.
+- Ana sayfanın alt bilgisindeki tekrar eden başlık değiştirildi.
+
+**14 Aralık 2026**
+- Yeni paylaşım görselleri ve etiketleri.
+- "Bilgilendirme" sayfası kaldırıldı, uyarı metni her sayfanın alt bilgisine taşındı.
+- Hakkında sayfasına klinik deneyim, süpervizyon ve mesleki eğitim bilgileri eklendi.
+- Kullanılmayan görseller silindi, erişilebilirlik düzeltmeleri yapıldı.
