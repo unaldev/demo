@@ -1262,6 +1262,12 @@
     .press-media-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    /* With an odd number of videos the last one sits alone: same size, centred */
+    .press-video:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: calc((100% - clamp(1.6rem, 3.5vw, 4rem)) / 2);
+    }
     .introduction-inner {
       grid-template-columns: minmax(0, 0.96fr) minmax(0, 1fr);
     }
