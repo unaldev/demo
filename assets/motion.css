@@ -100,9 +100,9 @@
       animation: plant-grow var(--grow-time, 0.95s) cubic-bezier(0.22, 0.75, 0.3, 1) var(--delay) both;
     }
     &[data-grown] {
-      animation: var(--loop, plant-sway) var(--loop-time, 6.5s) var(--loop-pace, ease) var(--phase, 0s) infinite;
+      animation: var(--loop, plant-sway) var(--loop-time, 6.5s) var(--loop-pace, ease) infinite;
     }
-    &[data-grown]:is([data-away], [data-held]) {
+    &[data-grown][data-away] {
       animation: none;
     }
   }
@@ -226,9 +226,9 @@
     animation: hill-rise 0.85s cubic-bezier(0.22, 0.75, 0.3, 1) calc(var(--depth) * 25ms) both;
   }
   .hills img[data-grown] {
-    animation: hill-roll calc(9s + var(--depth) * 1.1s) var(--phase, 0s) infinite;
+    animation: hill-roll calc(9s + var(--depth) * 1.1s) infinite;
   }
-  .hills img:is([data-held], .hills-front[data-grown]),
+  .hills img.hills-front[data-grown],
   .hills[data-away] img {
     animation: none;
   }

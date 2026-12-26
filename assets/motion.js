@@ -204,45 +204,10 @@
     quote.lastElementChild.addEventListener('animationend', () => restoreQuote(), { once: true });
   }
 
-  // The endless movement starts when a drawing has arrived. While the page scrolls, every drawing is held exactly where
-  // it is, without an animation (a paused one still costs a redraw per frame in some browsers), and then goes on from there.
-  let scrollEnd;
-  function hold() {
-    const looping = [...document.querySelectorAll('[data-grown]:not([data-held])')].map(element => {
-      const loop = element.getAnimations()[0];
-      if (!loop) return { element };
-      const { delay, duration } = loop.effect.getTiming();
-      return { element, phase: (loop.currentTime - delay) % duration, pose: getComputedStyle(element).transform };
-    });
-    for (const { element, phase, pose } of looping) {
-      element.toggleAttribute('data-held', true);
-      if (!pose) continue;
-      element.style.setProperty('--phase', `${-phase}ms`);
-      element.style.transform = pose;
-    }
-  }
-  function release() {
-    clearTimeout(scrollEnd);
-    scrollEnd = undefined;
-    for (const element of document.querySelectorAll('[data-held]')) {
-      element.style.transform = '';
-      element.toggleAttribute('data-held', false);
-    }
-  }
-  addEventListener(
-    'scroll',
-    () => {
-      if (!isOn()) return;
-      if (scrollEnd === undefined) hold();
-      clearTimeout(scrollEnd);
-      scrollEnd = setTimeout(release, 160);
-    },
-    { passive: true },
-  );
+  // The endless movement starts when a drawing has arrived. It goes on while the page scrolls.
   document.addEventListener('animationend', ({ animationName, target }) => {
     if (animationName === 'brush-paint') target.toggleAttribute('data-painted', true); // no longer needs its mask
     if (animationName !== 'plant-grow' && animationName !== 'hill-rise') return;
-    target.toggleAttribute('data-held', scrollEnd !== undefined);
     target.toggleAttribute('data-grown', true);
   });
 
@@ -322,7 +287,6 @@
   }
   function stop() {
     for (const observer of [arriving, passing, approaching]) observer.disconnect();
-    release();
     restoreQuote();
     for (const item of document.querySelectorAll('details[data-sliding]')) {
       for (const animation of item.getAnimations()) animation.finish();
