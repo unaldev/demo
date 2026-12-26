@@ -221,6 +221,12 @@
       element.style.transform = pose;
     }
   }
+  // The header changes its size after the first scroll. The drawings wait for that too, or it would stutter.
+  function rest() {
+    const header = document.querySelector('.site-header');
+    if (header?.getAnimations({ subtree: true }).length) scrollEnd = setTimeout(rest, 100);
+    else release();
+  }
   function release() {
     clearTimeout(scrollEnd);
     scrollEnd = undefined;
@@ -235,7 +241,7 @@
       if (!isOn()) return;
       if (scrollEnd === undefined) hold();
       clearTimeout(scrollEnd);
-      scrollEnd = setTimeout(release, 160);
+      scrollEnd = setTimeout(rest, 160);
     },
     { passive: true },
   );
