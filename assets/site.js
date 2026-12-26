@@ -55,6 +55,28 @@ for (const accordion of document.querySelectorAll('[data-accordion]')) {
   }
 }
 
+// data-steady: the list keeps one height, whichever answer is open and also when all are closed (styles:
+// src/tailwind.css). An invisible copy of the answers, all in one grid cell, is always as high as the longest one.
+for (const accordion of document.querySelectorAll('[data-steady]')) {
+  const summaries = [...accordion.querySelectorAll('summary')];
+  const gauge = document.createElement('div');
+  gauge.className = 'accordion-gauge';
+  gauge.setAttribute('aria-hidden', 'true');
+  for (const answer of accordion.querySelectorAll('.accordion-answer')) gauge.append(answer.cloneNode(true));
+  accordion.append(gauge);
+
+  const height = element => element.getBoundingClientRect().height;
+  const measure = () => {
+    const answer = Math.ceil(height(gauge));
+    // 1px for the line under each question and the one above the list
+    const closed = summaries.reduce((sum, summary) => sum + height(summary) + 1, 1);
+    accordion.style.setProperty('--answer-height', `${answer}px`);
+    accordion.style.setProperty('--steady-height', `${Math.ceil(closed + answer) + 1}px`); // + 1: rounding while sliding
+  };
+  const resized = new ResizeObserver(measure);
+  for (const element of [gauge, ...summaries]) resized.observe(element);
+}
+
 // Medyada videos: swap the thumbnail link for the youtube-nocookie player on click. Without JS,
 // or with a modifier key / middle click, the link opens the video on YouTube instead.
 for (const poster of document.querySelectorAll('[data-youtube-id]')) {

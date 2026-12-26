@@ -904,6 +904,21 @@
   .accordion-answer {
     @apply pr-5 pb-4;
   }
+  /* site.js measures the longest answer. Every answer gets that height and the list always keeps room for one, so
+     opening and closing does not change the length of the page. */
+  .accordion[data-steady] {
+    @apply relative;
+    min-height: var(--steady-height);
+  }
+  .accordion[data-steady] > .accordion-item > .accordion-answer {
+    min-height: var(--answer-height);
+  }
+  .accordion-gauge {
+    @apply pointer-events-none invisible absolute inset-x-0 top-0 grid;
+  }
+  .accordion-gauge > * {
+    grid-area: 1/1;
+  }
   .accordion-answer > a {
     @apply mt-3;
     text-decoration-line: underline;
