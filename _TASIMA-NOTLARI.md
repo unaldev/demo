@@ -126,6 +126,7 @@ npm run build
 - [ ] Başlık: `Sayfa adı | Psikolog Gözen Durmuş`. `<title>` ve `og:title` aynı olmalı.
 - [ ] Kendine ait açıklama: `description` ve `og:description` aynı olmalı (en çok ~155 karakter).
 - [ ] `canonical` ve `og:url` sayfanın kendi adresi, sonunda `/` ile.
+- [ ] Paylaşım görseli bütün sayfalarda aynı: `og:image` satırlarını başka bir sayfadan aynen al.
 - [ ] Yazı tipi için dört `preload` satırı ve menü, başka bir sayfadan aynen.
 - [ ] Sayfada tek `h1`.
 - [ ] Adresi `sitemap.xml` dosyasına ekle.
@@ -140,7 +141,7 @@ npm run build
 ### Alan adı ya da unvan değişirse
 
 - Adres: `canonical`, `og:url`, `og:image`, JSON-LD, `sitemap.xml`, `robots.txt`, `CNAME`.
-- Unvan: ana sayfa başlığı, açıklamalar, alt bilgi, Hakkında'daki JSON-LD ve üç paylaşım görseli.
+- Unvan: ana sayfa başlığı, açıklamalar, alt bilgi, Hakkında'daki JSON-LD ve paylaşım görseli.
 
 ---
 
@@ -171,11 +172,15 @@ npm run build
 - **Geliştirici bağlantısı** (`https://unalozturk.com`) alan adı değişse de aynı kalır.
 - `gozen-durmus-about-books.jpg` sayfada görünmese de silinmemeli, Hakkında'daki JSON-LD kullanıyor.
 
-**Paylaşım görselleri:** 1200×630 JPEG (`og-ana-sayfa`, `og-hakkinda`, `og-genel`). Sitenin yazı tipleri, suluboya dokuları ve logosuyla hazırlandı. İsim, unvan ya da fotoğraf değişirse aynı ölçüde yeniden üretilmeli.
+**Paylaşım görseli:** Bütün sayfalar aynı görseli kullanıyor: `assets/og-hakkinda.jpg` (1200×630 JPEG). Hakkında'daki önlüklü fotoğraf, sitenin yazı tipleri ve suluboya dokuları kullanılarak hazırlandı. İsim, unvan ya da fotoğraf değişirse aynı ölçüde yeniden üretilmeli.
 
 ---
 
 ## 6. Geçmiş
+
+**Son değişiklikler**
+- Logo ve site simgeleri yenilendi.
+- Yeni paylaşım görseli. Artık bütün sayfalar aynı görseli kullanıyor, `og-ana-sayfa.jpg` ve `og-genel.jpg` kaldırıldı.
 
 **25 Aralık 2026**
 - Alan adı unalozturk.com'dan gozendurmus.com'a taşındı: bütün adresler değişti, `noindex` kaldırıldı.
