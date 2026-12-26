@@ -228,7 +228,7 @@
   .hills img[data-grown] {
     animation: hill-roll calc(9s + var(--depth) * 1.1s) var(--phase, 0s) infinite;
   }
-  .hills img:is([data-held], [data-grown]:last-child),
+  .hills img:is([data-held], .hills-front[data-grown]),
   .hills[data-away] img {
     animation: none;
   }
@@ -257,16 +257,27 @@
     }
   }
 
-  /* site.css fades the lower edge of this picture. Only the front layer reaches it, and only that one can keep a mask cheaply. */
+  .hills-back,
+  .hills-back > div {
+    position: absolute;
+    inset: 0;
+  }
+  /* site.css fades the lower edge of this picture. A mask over moving layers is redrawn in every frame, so here only the
+     front layer has it, and the others end where the fade begins. */
   [data-motion] .process-hills.hills {
+    --fade: clamp(0.35rem, 1vw, 0.75rem);
     mask: none;
   }
-  .process-hills.hills img:last-child {
+  .process-hills .hills-back {
+    bottom: var(--fade);
+    overflow: clip;
+  }
+  .process-hills .hills-back > div {
+    bottom: calc(-1 * var(--fade));
+  }
+  .process-hills .hills-front {
     --below: calc(100cqh * 41 / 634); /* how far the layer goes past the picture */
-    mask: linear-gradient(
-      #000 calc(100% - var(--below) - clamp(0.35rem, 1vw, 0.75rem)),
-      #0000 calc(100% - var(--below))
-    );
+    mask: linear-gradient(#000 calc(100% - var(--below) - var(--fade)), #0000 calc(100% - var(--below)));
   }
 
   /* ---- Quote: line by line ---- */

@@ -154,8 +154,12 @@
         stage.toggleAttribute('data-settled', true);
         for (const layer of layers) layer.toggleAttribute('data-grown', true);
       }
-      stage.append(document.createElement('div'));
-      stage.firstChild.append(...layers);
+      // The front layer never moves. The others share a frame, which can cut them off at the bottom.
+      stage.innerHTML = '<div><div class="hills-back"><div></div></div></div>';
+      const front = layers.pop();
+      front.className = 'hills-front';
+      stage.querySelector('.hills-back > div').append(...layers);
+      stage.firstChild.append(front);
       picture.after(stage);
       picture.toggleAttribute('data-layered', true);
       if (isOn()) watch(stage);
