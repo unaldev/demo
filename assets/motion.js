@@ -15,15 +15,71 @@
   const PLANTS =
     '.introduction-leaves, .home-feature-art, .value-art, .about-leaves, .story-branch, .service-art img, .topic-resources-art, .press-brand-sprig';
   const BRUSHES = '.introduction-brush, .about-brush';
-  // The pictures that exist as layers in hills/, with the size of the original artwork.
+  // The pictures that exist as layers in hills/. Each layer holds only the part that can be seen: [left, top, width,
+  // height] in the units of the original artwork, which is `size` wide and high. Back to front.
   const HILLS = {
-    hero: { layers: 7, width: 2500, height: 904 },
-    therapy: { layers: 7, width: 2500, height: 634 },
-    process: { layers: 6, width: 2500, height: 634 },
-    press: { layers: 7, width: 2500, height: 904 },
-    contact: { layers: 7, width: 2500, height: 904 },
+    hero: {
+      size: [2500, 904],
+      layers: [
+        [-60, 100, 2625, 425],
+        [-60, 250, 2250, 400],
+        [-60, 375, 1925, 375],
+        [-60, 350, 2625, 500],
+        [-60, 475, 2625, 425],
+        [-60, 575, 2625, 375],
+        [-35, 750, 2600, 200],
+      ],
+    },
+    therapy: {
+      size: [2500, 634],
+      layers: [
+        [-60, 50, 1425, 550],
+        [990, 325, 875, 300],
+        [2115, 25, 450, 450],
+        [1390, 250, 1175, 375],
+        [390, 400, 1225, 275],
+        [-60, 325, 2625, 350],
+        [-60, 450, 2625, 225],
+      ],
+    },
+    process: {
+      size: [2500, 634],
+      layers: [
+        [-60, 75, 1800, 525],
+        [2115, 25, 450, 450],
+        [1465, 250, 1100, 350],
+        [-60, 300, 2625, 325],
+        [390, 400, 1075, 200],
+        [-60, 425, 2625, 250],
+      ],
+    },
+    press: {
+      size: [2500, 904],
+      layers: [
+        [-60, 100, 2525, 425],
+        [-60, 175, 2625, 500],
+        [-60, 375, 1850, 375],
+        [-60, 350, 2625, 500],
+        [-60, 475, 2625, 425],
+        [-60, 575, 2625, 375],
+        [265, 775, 2300, 175],
+      ],
+    },
+    contact: {
+      size: [2500, 904],
+      layers: [
+        [-60, 100, 1825, 600],
+        [1965, 150, 600, 425],
+        [365, 425, 975, 325],
+        [-60, 275, 2500, 525],
+        [-60, 300, 2625, 600],
+        [-60, 450, 2300, 450],
+        [-60, 525, 2625, 425],
+      ],
+    },
   };
-  const LAYER_WIDTHS = [1048, 1676, 2620];
+  // File name ending: scale of the layer in that file.
+  const LAYER_FILES = { 1048: 0.4, 1676: 0.64, 2620: 1 };
 
   // The visitor's own choice, kept for the next pages. Storage can be blocked; then it lasts for this page only.
   let stopped = false;
@@ -73,21 +129,31 @@
     const late = setTimeout(() => picture.toggleAttribute('data-late', true), 1000);
     try {
       const folder = new URL('hills/', picture.src);
-      const layers = Array.from({ length: art.layers }, (_, index) => {
+      const [artWidth, artHeight] = art.size;
+      const layers = art.layers.map(([left, top, width, height], index) => {
         const layer = new Image();
         layer.alt = '';
-        layer.style.setProperty('--depth', art.layers - 1 - index);
-        layer.sizes = picture.sizes;
-        layer.srcset = LAYER_WIDTHS.map(width => `${folder}${name}-${index + 1}-${width}.webp ${width}w`).join(', ');
+        layer.style.left = `${(left / artWidth) * 100}%`;
+        layer.style.top = `${(top / artHeight) * 100}%`;
+        layer.style.width = `${(width / artWidth) * 100}%`;
+        layer.style.height = `${(height / artHeight) * 100}%`;
+        layer.style.setProperty('--depth', art.layers.length - 1 - index);
+        layer.sizes = `calc(${picture.sizes} * ${width / artWidth})`;
+        layer.srcset = Object.entries(LAYER_FILES)
+          .map(([file, scale]) => `${folder}${name}-${index + 1}-${file}.webp ${width * scale}w`)
+          .join(', ');
         return layer;
       });
       await Promise.all(layers.map(layer => layer.decode()));
       const stage = document.createElement('div');
       stage.className = `${picture.className} hills`;
       stage.setAttribute('aria-hidden', 'true');
-      stage.style.setProperty('--art-width', art.width);
-      stage.style.setProperty('--art-height', art.height);
-      stage.toggleAttribute('data-settled', picture.hasAttribute('data-late'));
+      stage.style.setProperty('--art-width', artWidth);
+      stage.style.setProperty('--art-height', artHeight);
+      if (picture.hasAttribute('data-late')) {
+        stage.toggleAttribute('data-settled', true);
+        for (const layer of layers) layer.toggleAttribute('data-grown', true);
+      }
       stage.append(document.createElement('div'));
       stage.firstChild.append(...layers);
       picture.after(stage);
@@ -133,6 +199,48 @@
     };
     quote.lastElementChild.addEventListener('animationend', () => restoreQuote(), { once: true });
   }
+
+  // The endless movement starts when a drawing has arrived. While the page scrolls, every drawing is held exactly where
+  // it is, without an animation (a paused one still costs a redraw per frame in some browsers), and then goes on from there.
+  let scrollEnd;
+  function hold() {
+    const looping = [...document.querySelectorAll('[data-grown]:not([data-held])')].map(element => {
+      const loop = element.getAnimations()[0];
+      if (!loop) return { element };
+      const { delay, duration } = loop.effect.getTiming();
+      return { element, phase: (loop.currentTime - delay) % duration, pose: getComputedStyle(element).transform };
+    });
+    for (const { element, phase, pose } of looping) {
+      element.toggleAttribute('data-held', true);
+      if (!pose) continue;
+      element.style.setProperty('--phase', `${-phase}ms`);
+      element.style.transform = pose;
+    }
+  }
+  function release() {
+    clearTimeout(scrollEnd);
+    scrollEnd = undefined;
+    for (const element of document.querySelectorAll('[data-held]')) {
+      element.style.transform = '';
+      element.toggleAttribute('data-held', false);
+    }
+  }
+  addEventListener(
+    'scroll',
+    () => {
+      if (!isOn()) return;
+      if (scrollEnd === undefined) hold();
+      clearTimeout(scrollEnd);
+      scrollEnd = setTimeout(release, 160);
+    },
+    { passive: true },
+  );
+  document.addEventListener('animationend', ({ animationName, target }) => {
+    if (animationName === 'brush-paint') target.toggleAttribute('data-painted', true); // no longer needs its mask
+    if (animationName !== 'plant-grow' && animationName !== 'hill-rise') return;
+    target.toggleAttribute('data-held', scrollEnd !== undefined);
+    target.toggleAttribute('data-grown', true);
+  });
 
   // Answers slide open. In a group, the open one slides shut at the same time.
   function slide(item, open) {
@@ -210,6 +318,7 @@
   }
   function stop() {
     for (const observer of [arriving, passing, approaching]) observer.disconnect();
+    release();
     restoreQuote();
     for (const item of document.querySelectorAll('details[data-sliding]')) {
       for (const animation of item.getAnimations()) animation.finish();
