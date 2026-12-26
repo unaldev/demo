@@ -153,9 +153,15 @@
     }
   }
 
+  /* The turn is too small to see. Without it Firefox rounds the edges to whole pixels, so such a small change stands
+     still and then jumps. */
   @keyframes stone-breathe {
+    0%,
+    100% {
+      transform: rotate(0.05deg) scale(1);
+    }
     50% {
-      transform: scale(1.06);
+      transform: rotate(0.05deg) scale(1.06);
     }
   }
 
