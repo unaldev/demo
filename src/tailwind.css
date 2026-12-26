@@ -460,12 +460,16 @@
       @apply hidden;
     }
   }
+  /* It shrinks without shaking: the quarter pixel stops Chrome from rounding its place to another pixel in every frame, and
+     a turn too small to see makes Firefox draw the sizes between whole pixels too. */
   .site-logo img {
-    @apply w-full;
+    @apply relative w-full;
+    left: 0.25px;
+    transform: rotate(0.02deg);
     transition: transform 0.5s var(--header-ease);
   }
   .site-header:is([data-scrolled], :has(.mobile-menu[open])) .site-logo img {
-    transform: scale(0.88);
+    transform: scale(0.88) rotate(0.02deg);
   }
   .wordmark-name {
     @apply font-heading;
