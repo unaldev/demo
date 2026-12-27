@@ -479,8 +479,14 @@
   .wordmark-role {
     @apply mt-1.5 text-center uppercase;
     letter-spacing: 0.19em;
-    font-size: clamp(0.49rem, 0.76vw, 0.69rem);
+    font-size: clamp(0.6rem, 0.76vw, 0.69rem);
     line-height: 1.25;
+  }
+  /* tablets: the footer column is narrow, so the letters stand closer to keep this on one line */
+  @media (48rem <= width < 64rem) {
+    .wordmark-role {
+      letter-spacing: 0.08em;
+    }
   }
   .mobile-menu {
     grid-area: 1/3;
@@ -843,6 +849,7 @@
   }
   .topic-resources-inner {
     @apply text-center;
+    color: #002a24; /* a shade darker than ink, which is just under 4.5:1 on this teal */
     max-width: 66rem;
   }
   .topic-resources-inner > h2 {
@@ -1105,9 +1112,9 @@
   }
   .press-brand-kicker {
     @apply block font-semibold uppercase;
-    font-size: clamp(0.62rem, 0.8vw, 0.74rem);
+    font-size: clamp(0.7rem, 0.8vw, 0.74rem);
     letter-spacing: 0.24em;
-    opacity: 0.8;
+    opacity: 0.95;
   }
   .press-brand-kicker:after {
     content: '';
@@ -1520,9 +1527,6 @@
     .introduction-inner,
     .about-introduction-grid {
       padding-block-start: 1.1rem;
-    }
-    .wordmark-role {
-      font-size: 0.6rem;
     }
   }
   @media (max-width: 22rem) {

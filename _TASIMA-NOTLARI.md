@@ -60,7 +60,7 @@ Google'ın site sahipleri için ücretsiz paneli. Gözen Hanım'ın Google hesab
 - [ ] Bing Webmaster Tools'a siteyi ekle (Search Console'dan aktarabiliyor).
 - [ ] Çalışma alanlarındaki konular için ayrı yazılar. Google'da konu aramalarında çıkmanın en etkili yolu.
 - [ ] Alt sayfalara BreadcrumbList yapısal verisi (Google sonucunda sayfa yolunu gösterebilir).
-- [ ] Süreç > Konu Başlıkları listesine Beden Algısı ve Yaşam Motivasyonu. Şu an bu ikisi listede yok.
+- [ ] Süreç > Konu Başlıkları listesine Beden Algısı. Şu an listede yok.
 
 ---
 
@@ -179,6 +179,7 @@ npm run build
 ## 6. Geçmiş
 
 **Son değişiklikler**
+- Çalışma alanlarında Yaşam Motivasyonu kaldırıldı, yerine ayrı bir DEHB bölümü geldi (27 Aralık 2026).
 - Logo ve site simgeleri yenilendi.
 - Yeni paylaşım görseli. Artık bütün sayfalar aynı görseli kullanıyor, `og-ana-sayfa.jpg` ve `og-genel.jpg` kaldırıldı.
 
