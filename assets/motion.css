@@ -201,42 +201,51 @@
     overflow: clip;
     container-type: size;
   }
-  /* Same framing as object-fit: cover on the original. */
+  /* Same framing as object-fit: cover on the original, with the --art-y that site.css gives it. */
   .hills > div {
     position: absolute;
-    bottom: 50%;
+    top: var(--art-y, 50%);
     left: 50%;
     height: max(100cqh, 100cqw * var(--art-height) / var(--art-width));
     aspect-ratio: var(--art-width) / var(--art-height);
-    translate: -50% 50%;
+    translate: -50% calc(-1 * var(--art-y, 50%));
     container-type: size;
-  }
-  .process-hills.hills > div {
-    bottom: 0;
-    translate: -50%;
   }
   /* motion.js gives each layer its place. Together they reach a little past the sides and the bottom of the original, so no
      edge shows while they move. */
   .hills img {
-    --way: 1;
     position: absolute;
     max-width: none;
   }
-  .hills img:nth-child(even) {
-    --way: -1;
+  /* Each layer goes round a small ellipse, like water under a swell, and never comes to a stop. Every layer is a sixth of a
+     turn ahead of the one in front of it, so the swell runs from the back to the front. The layers move with `translate`
+     and arrive with `transform`, so they already roll while they rise.
+     --x / --y: half the width and height of the ellipse. Larger ones open gaps between the layers. */
+  .hills-back img {
+    --reach: calc(1.05 - var(--depth) * 0.05);
+    --x: calc(var(--reach) * 1.6cqw);
+    --y: calc(var(--reach) * 1.4cqh);
+    --roll: hill-roll 12s linear calc(var(--depth) * -2s) infinite;
+    animation: var(--roll);
+    /* Too small to see. Without it Firefox moves the layers in whole pixels, which looks like stuttering. */
+    rotate: 0.02deg;
   }
-  .hills:not([data-seen], [data-settled]) img {
+  .hills:not([data-seen], [data-settled]) .hills-back img {
     transform: translateY(calc(var(--depth) * 3.5cqh));
   }
-  .hills[data-seen] img:not([data-grown]) {
-    animation: hill-rise 0.85s cubic-bezier(0.22, 0.75, 0.3, 1) calc(var(--depth) * 25ms) both;
+  .hills[data-seen] .hills-back img:not([data-grown]) {
+    animation:
+      hill-rise 0.85s cubic-bezier(0.22, 0.75, 0.3, 1) calc(var(--depth) * 25ms) both,
+      var(--roll);
   }
-  .hills img[data-grown] {
-    animation: hill-roll calc(9s + var(--depth) * 1.1s) infinite;
+  /* The original was on screen first, so the layers start from its shape. */
+  .hills[data-settled] .hills-back img {
+    animation:
+      hill-join 3s ease-in-out both,
+      var(--roll);
   }
-  .hills img.hills-front[data-grown],
-  .hills[data-away] img {
-    animation: none;
+  .hills[data-away] .hills-back img {
+    animation-play-state: paused;
   }
 
   @keyframes hill-rise {
@@ -247,19 +256,92 @@
       transform: none;
     }
   }
+  /* From the place in the ellipse where the layer is when it starts. */
+  @keyframes hill-join {
+    from {
+      transform: translate(
+        calc(-1 * cos(var(--depth) * 60deg) * var(--x)),
+        calc(-1 * sin(var(--depth) * 60deg) * var(--y))
+      );
+    }
+    to {
+      transform: none;
+    }
+  }
+  /* The ellipse in 24 steps: cos and sin of every 15 degrees. */
   @keyframes hill-roll {
     0%,
     100% {
-      animation-timing-function: cubic-bezier(0.39, 0.575, 0.565, 1);
-      transform: translate(0, 0);
+      translate: var(--x) 0px;
+    }
+    4.167% {
+      translate: calc(0.966 * var(--x)) calc(0.259 * var(--y));
+    }
+    8.333% {
+      translate: calc(0.866 * var(--x)) calc(0.5 * var(--y));
+    }
+    12.5% {
+      translate: calc(0.707 * var(--x)) calc(0.707 * var(--y));
+    }
+    16.667% {
+      translate: calc(0.5 * var(--x)) calc(0.866 * var(--y));
+    }
+    20.833% {
+      translate: calc(0.259 * var(--x)) calc(0.966 * var(--y));
     }
     25% {
-      animation-timing-function: cubic-bezier(0.445, 0.05, 0.55, 0.95);
-      transform: translate(calc(var(--way) * 1.25cqw), 0.95cqh);
+      translate: 0px var(--y);
+    }
+    29.167% {
+      translate: calc(-0.259 * var(--x)) calc(0.966 * var(--y));
+    }
+    33.333% {
+      translate: calc(-0.5 * var(--x)) calc(0.866 * var(--y));
+    }
+    37.5% {
+      translate: calc(-0.707 * var(--x)) calc(0.707 * var(--y));
+    }
+    41.667% {
+      translate: calc(-0.866 * var(--x)) calc(0.5 * var(--y));
+    }
+    45.833% {
+      translate: calc(-0.966 * var(--x)) calc(0.259 * var(--y));
+    }
+    50% {
+      translate: calc(-1 * var(--x)) 0px;
+    }
+    54.167% {
+      translate: calc(-0.966 * var(--x)) calc(-0.259 * var(--y));
+    }
+    58.333% {
+      translate: calc(-0.866 * var(--x)) calc(-0.5 * var(--y));
+    }
+    62.5% {
+      translate: calc(-0.707 * var(--x)) calc(-0.707 * var(--y));
+    }
+    66.667% {
+      translate: calc(-0.5 * var(--x)) calc(-0.866 * var(--y));
+    }
+    70.833% {
+      translate: calc(-0.259 * var(--x)) calc(-0.966 * var(--y));
     }
     75% {
-      animation-timing-function: cubic-bezier(0.47, 0, 0.745, 0.715);
-      transform: translate(calc(var(--way) * -1.25cqw), -0.95cqh);
+      translate: 0px calc(-1 * var(--y));
+    }
+    79.167% {
+      translate: calc(0.259 * var(--x)) calc(-0.966 * var(--y));
+    }
+    83.333% {
+      translate: calc(0.5 * var(--x)) calc(-0.866 * var(--y));
+    }
+    87.5% {
+      translate: calc(0.707 * var(--x)) calc(-0.707 * var(--y));
+    }
+    91.667% {
+      translate: calc(0.866 * var(--x)) calc(-0.5 * var(--y));
+    }
+    95.833% {
+      translate: calc(0.966 * var(--x)) calc(-0.259 * var(--y));
     }
   }
 

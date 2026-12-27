@@ -557,9 +557,14 @@
   .hero-with-hills .hero-copy {
     padding-block-end: var(--intro-padding-bottom);
   }
+  /* The hills are always as wide as the screen, so on wide screens a fixed height would cut them off in a straight line.
+     The vw floor in the height keeps every hilltop and the whole front hill in the picture; --art-y decides how much of
+     the rest goes at the top and how much at the bottom (motion.css frames the moving layers with it, too). */
   .hero-hills {
     @apply pointer-events-none block w-full object-cover;
-    height: clamp(12.4rem, 44.5vw, 42rem);
+    --art-y: 100%;
+    object-position: 50% var(--art-y);
+    height: max(32vw, clamp(12.4rem, 44.5vw, 42rem));
     margin-block-start: max(-6.3rem, -8vw);
   }
   .home-hero .hero-copy {
@@ -957,7 +962,8 @@
   }
   .process-hills {
     @apply object-cover;
-    object-position: bottom;
+    --art-y: 100%;
+    object-position: 50% var(--art-y);
     height: auto;
     aspect-ratio: var(--intro-hills-ratio);
     min-height: var(--intro-hills-min-height);
@@ -1066,7 +1072,7 @@
   }
   .press-hills {
     @apply object-cover;
-    height: clamp(10rem, 30.3vw, 30rem);
+    height: max(10rem, 30.3vw);
   }
   main:has(> .press-list) + .site-footer {
     @apply border-t border-brand;
@@ -1195,7 +1201,9 @@
   }
   .contact-hills {
     @apply object-cover;
-    height: clamp(11rem, 36vw, 32rem);
+    --art-y: 70%;
+    object-position: 50% var(--art-y);
+    height: max(28.8vw, clamp(11rem, 36vw, 32rem));
   }
   .information-page {
     padding-block: var(--section-padding);
