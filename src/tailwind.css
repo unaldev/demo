@@ -1241,7 +1241,7 @@
     @apply inline-flex flex-col items-center gap-3;
   }
   .footer-signature-role {
-    @apply font-semibold whitespace-nowrap text-ink;
+    @apply font-medium whitespace-nowrap text-ink;
     font-size: 1.14em;
     line-height: 1.2;
   }
