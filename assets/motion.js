@@ -1,3 +1,4 @@
+/*! © 2026 Ünal Öztürk. All rights reserved. */
 'use strict';
 
 // Motion for the drawings, the hills, the quote and the answers (styles: motion.css).

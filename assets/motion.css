@@ -1,3 +1,4 @@
+/*! © 2026 Ünal Öztürk. All rights reserved. */
 /* Motion for the drawings, the hills, the quote and the answers. Works together with motion.js.
    Every rule waits for <html data-motion>, which motion.js sets only while motion is allowed. Without it
    (no JavaScript, reduced motion, "Hareketi durdur", print) the pages look exactly as site.css draws them. */

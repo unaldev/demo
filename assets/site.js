@@ -1,3 +1,4 @@
+/*! © 2026 Ünal Öztürk. All rights reserved. */
 'use strict';
 
 const header = document.querySelector('.site-header');

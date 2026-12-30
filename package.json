@@ -2,6 +2,8 @@
   "name": "psikologgozendurmus",
   "private": true,
   "description": "Gözen Durmuş website: static HTML + Tailwind CSS v4 + small vanilla JS",
+  "author": "Ünal Öztürk",
+  "license": "UNLICENSED",
   "scripts": {
     "build": "tailwindcss -i src/tailwind.css -o assets/site.css --minify",
     "watch": "tailwindcss -i src/tailwind.css -o assets/site.css --watch"
