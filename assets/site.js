@@ -94,3 +94,35 @@ for (const poster of document.querySelectorAll('[data-youtube-id]')) {
     player.focus();
   });
 }
+
+// Developer credit: touch screens have no hover, so the wave plays by itself when the footer comes into view (once per
+// page, on touch screens each time) and on tap. Styles: src/tailwind.css.
+const credit = document.querySelector('.developer-credit');
+
+if (credit && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const touch = window.matchMedia('(hover: none)');
+  let timer;
+  let seen = false;
+  let away = true;
+
+  const play = delay => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      credit.classList.add('is-lit');
+      timer = setTimeout(() => credit.classList.remove('is-lit'), 2400);
+    }, delay);
+  };
+
+  new IntersectionObserver(
+    entries => {
+      const visible = entries.at(-1).intersectionRatio;
+      if (visible === 0) away = true;
+      if (visible < 0.9 || !away || (seen && !touch.matches)) return;
+      seen = true;
+      away = false;
+      play(350);
+    },
+    { threshold: [0, 0.9] },
+  ).observe(credit);
+  credit.addEventListener('pointerdown', () => touch.matches && play(0));
+}
