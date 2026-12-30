@@ -1265,6 +1265,7 @@
   .developer-name {
     @apply relative;
     --line-y: 0.12em;
+    word-spacing: 0.08em; /* the heading font has a narrow space */
     background-image: var(--credit-gradient);
     background-size: 200% 100%;
     background-position: 0 0;
@@ -1336,7 +1337,7 @@
     }
     .footer-signature {
       @apply flex-row items-baseline;
-      gap: 0.9rem;
+      gap: 0.4rem;
     }
     .footer-signature-role {
       font-size: 1.09em;
